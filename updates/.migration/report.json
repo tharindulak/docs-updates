@@ -1,0 +1,500 @@
+{
+  "run": {
+    "command": "migrate",
+    "docSpace": "updates",
+    "edition": "cloud",
+    "from": "<docs-updates master checkout>/en",
+    "mkdocsRoot": "<docs-updates master checkout>/en",
+    "source": "tharindulak/docs-updates@f7a4710995097e14e9bebdafeaed3b70c072f68e",
+    "folder": null,
+    "map": null,
+    "mapping": {},
+    "vars": {},
+    "editionVar": null,
+    "legacyBase": "https://updates.docs.wso2.com/en/latest/"
+  },
+  "forYou": {
+    "broken-link": 1,
+    "broken-anchor": 9
+  },
+  "summary": {
+    "source": "tharindulak/docs-updates@f7a4710995097e14e9bebdafeaed3b70c072f68e",
+    "edition": "cloud",
+    "legacyBase": "https://updates.docs.wso2.com/en/latest/",
+    "navPages": 34,
+    "sourceFiles": 34,
+    "stats": {
+      "pages": 34,
+      "partials": 0,
+      "apiPages": 0,
+      "placeholders": 8,
+      "images": 27,
+      "attachments": 1,
+      "missingImages": 0,
+      "links": 114,
+      "externalLinks": 63,
+      "legacyHostLinks": 0,
+      "otherVersionLinks": 0,
+      "crossProductLinks": 0,
+      "linksViaRedirect": 0,
+      "droppedLinks": 1,
+      "droppedAnchors": 9,
+      "placeholdersWrapped": 8,
+      "admonitions": 36,
+      "details": 0,
+      "tabSets": 0,
+      "codeBlocks": 54,
+      "indentedCode": 38,
+      "htmlBlocks": 9,
+      "explicitIds": 2,
+      "basePathInCode": 0,
+      "basePathInText": 0,
+      "unknownElements": 125,
+      "unknownLanguages": [],
+      "generatedDescriptions": 34,
+      "sidebarLabels": 26,
+      "relativeFallback": 18,
+      "unlisted": 0,
+      "placeholders_": 0,
+      "sharedPages": 0,
+      "cloudOnlyPages": 0,
+      "selfHostedOnlyPages": 0,
+      "markedPages": 0,
+      "markers": 0,
+      "flatMerged": 0,
+      "editionCheckFailures": 0,
+      "imageVariants": 0,
+      "pairedImages": 0,
+      "linkVariants": 0,
+      "includesExpanded": 0,
+      "includeFrontMatter": 0,
+      "flaggedOffPages": 0,
+      "specsFixed": 0,
+      "titlesVarying": 0,
+      "navIcons": 0,
+      "exportSingleFolders": 0,
+      "legacyRedirectsExternal": 0,
+      "legacyRedirectsUnresolved": 0,
+      "legacyRedirects": 34,
+      "legacyRedirectsSource": 0,
+      "acceptedByOverrides": 0
+    },
+    "issues": {
+      "html": 18,
+      "indented-code": 32,
+      "broken-link": 1,
+      "admonition": 2,
+      "broken-anchor": 9
+    },
+    "compileFailures": 0,
+    "overrides": {
+      "file": null,
+      "patches": 0,
+      "patchesApplied": 0,
+      "accepted": 0
+    },
+    "generic": {
+      "legacyUrls": 34,
+      "legacyUrlsMapped": 34
+    }
+  },
+  "items": [
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<div> block never closes; converted up to the next blank line"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <svg> inside raw HTML kept as the text `<svg>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#333333;stroke-width:1;stroke-miterlim\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <g> inside raw HTML kept as the text `<g>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <polyline> inside raw HTML kept as the text `<polyline>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <line> inside raw HTML kept as the text `<line>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <polygon> inside raw HTML kept as the text `<polygon>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#FF7300;stroke-width:1;stroke-miterlim\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <path> inside raw HTML kept as the text `<path>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:#212A32;}\n                .st1{fill:none;stroke:#2\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <circle> inside raw HTML kept as the text `<circle>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "unknown element <rect> inside raw HTML kept as the text `<rect>`"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:#FFFFFF;stroke:#212A32;stroke-width:1.5;stroke-mit\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#212A32;stroke-width:1.5;stroke-miterl\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#ff7300;stroke-width:1.5;stroke-miterl\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".registry-st0{fill:none;stroke:#FF7300;stroke-width:1;stroke\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#212A32;stroke-width:1;stroke-miterlim\")"
+    },
+    {
+      "kind": "html",
+      "file": "index.md",
+      "message": "<style> removed (text: \".st0{fill:none;stroke:#ff7300;stroke-width:1;stroke-miterlim\")"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/changelog.md",
+      "message": "indented block \"changelog-<starting-update-level>-<ending-update-l\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/faq.md",
+      "message": "indented block \"Example\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/faq.md",
+      "message": "indented block \"export http_proxy=http://username:password@proxyho\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/faq.md",
+      "message": "indented block \"Choreo APIM: https://github.com/wso2/ansible-apim/\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/faq.md",
+      "message": "indented block \"Choreo APIM: https://github.com/wso2/puppet-apim/b\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/faq.md",
+      "message": "indented block \"zip -r [path_to_product_pack].zip [path_to_product\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/hotfixes.md",
+      "message": "indented block \"./apply-hotfix.sh <product_pack_path> <hotfix_dire\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "broken-link",
+      "file": "updates/how-to-use-docker-images-to-receive-updates.md",
+      "message": "link to ../../updates/wso2-registry-image-retention-policy/ has no target in this version; link removed, text kept",
+      "detail": {
+        "href": "../../updates/wso2-registry-image-retention-policy/"
+      }
+    },
+    {
+      "kind": "admonition",
+      "file": "updates/resolve-conflicts.md",
+      "message": "unknown admonition type \"Best\" mapped to note"
+    },
+    {
+      "kind": "admonition",
+      "file": "updates/troubleshoot.md",
+      "message": "unknown admonition type \"Infor\" mapped to note"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux [--help | help]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-l, --level <level>      Update the product upto t\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux help [command] [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-v, --verbose\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux version [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux check [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux check\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux current-state [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux current-state\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux create-update [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-e, --end-level string      Ending update level (d\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux create-update\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux create-update -s <start_level> \" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux apply-update [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-b, --backup string   Specify updates backup direc\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux apply-update <path-to-update-zi\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux apply-hotfix [options] <path-to\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux apply-hotfix wso2am-3.0.0-abc-h\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"wso2update_linux revert-hotfix - Revert most recen\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux revert-hotfix [options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux revert-hotfix\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux create-docker [Options]\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-h, --help                   help for create-docke\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"./wso2update_linux get-summary <starting-update-le\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "indented-code",
+      "file": "updates/update-commands.md",
+      "message": "indented block \"-u, --username string   Specify your Choreo Labs a\" became a code block (Python-Markdown read it as code too)"
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/changelog.md",
+      "message": "anchor #wso2update_os-get-summary does not exist on guides/updates/how-to-update/update-commands.mdx; anchor removed",
+      "detail": {
+        "href": "./update-commands.md#wso2update_os-get-summary",
+        "anchor": "wso2update_os-get-summary",
+        "target": "docs/guides/updates/how-to-update/update-commands.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "wso2update_-get-summary",
+          "score": 0.75
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/continuous-update.md",
+      "message": "anchor #what-are-the-recommended-configuration-management-tools-to-deploy-configurations-to-clien does not exist on guides/updates/faq.mdx; anchor removed",
+      "detail": {
+        "href": "../faq/#what-are-the-recommended-configuration-management-tools-to-deploy-configurations-to-clien",
+        "anchor": "what-are-the-recommended-configuration-management-tools-to-deploy-configurations-to-clien",
+        "target": "docs/guides/updates/faq.mdx",
+        "context": "main",
+        "suggest": null
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/hotfixes.md",
+      "message": "anchor #wso2update_os62-apply-hotfix does not exist on guides/updates/how-to-update/update-commands.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/update-commands/#wso2update_os62-apply-hotfix",
+        "anchor": "wso2update_os62-apply-hotfix",
+        "target": "docs/guides/updates/how-to-update/update-commands.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "wso2update_-apply-hotfix",
+          "score": 0.75
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/hotfixes.md",
+      "message": "anchor #wso2update_os62-apply-hotfix does not exist on guides/updates/how-to-update/update-commands.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/update-commands/#wso2update_os62-apply-hotfix",
+        "anchor": "wso2update_os62-apply-hotfix",
+        "target": "docs/guides/updates/how-to-update/update-commands.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "wso2update_-apply-hotfix",
+          "score": 0.75
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/hotfixes.md",
+      "message": "anchor #wso2update_os62-create-docker does not exist on guides/updates/how-to-update/update-commands.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/update-commands/#wso2update_os62-create-docker",
+        "anchor": "wso2update_os62-create-docker",
+        "target": "docs/guides/updates/how-to-update/update-commands.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "wso2update_-create-docker",
+          "score": 0.75
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/hotfixes.md",
+      "message": "anchor #wso2update_os62-apply-hotfix does not exist on guides/updates/how-to-update/update-commands.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/update-commands/#wso2update_os62-apply-hotfix",
+        "anchor": "wso2update_os62-apply-hotfix",
+        "target": "docs/guides/updates/how-to-update/update-commands.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "wso2update_-apply-hotfix",
+          "score": 0.75
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/troubleshoot.md",
+      "message": "anchor #how-to-change-the-backup-location does not exist on guides/updates/faq.mdx; anchor removed",
+      "detail": {
+        "href": "../faq/#how-to-change-the-backup-location",
+        "anchor": "how-to-change-the-backup-location",
+        "target": "docs/guides/updates/faq.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "how-do-i-change-the-backup-location",
+          "score": 0.6
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/update-commands.md",
+      "message": "anchor #what-should-you-do-if-you-get-anunknown-command-apply-update-for-wso2update-error-while-applying-updates-offline does not exist on guides/updates/faq.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/faq/#what-should-you-do-if-you-get-anunknown-command-apply-update-for-wso2update-error-while-applying-updates-offline",
+        "anchor": "what-should-you-do-if-you-get-anunknown-command-apply-update-for-wso2update-error-while-applying-updates-offline",
+        "target": "docs/guides/updates/faq.mdx",
+        "context": "main",
+        "suggest": {
+          "anchor": "what-should-i-do-if-i-get-anunknown-command-apply-update-for-wso2update-error-while-applying-updates-offline",
+          "score": 0.88
+        }
+      }
+    },
+    {
+      "kind": "broken-anchor",
+      "file": "updates/updates-portal.md",
+      "message": "anchor #how-can-you-print-update-information-by-accessing-the-updates-portal/ does not exist on guides/updates/faq.mdx; anchor removed",
+      "detail": {
+        "href": "../../updates/faq/#how-can-you-print-update-information-by-accessing-the-updates-portal/",
+        "anchor": "how-can-you-print-update-information-by-accessing-the-updates-portal/",
+        "target": "docs/guides/updates/faq.mdx",
+        "context": "main",
+        "suggest": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Branch cut: copied from the Platform's templates/content-repo/
+# (spec/releases-and-deployments.md, Content repo workflows). When a release
+# branch ([<doc space>/]release/<version>) is created, the release branch
+# stays a plain copy of main, and the bot's pull request on main removes the
+# Edition markers the new version covers, with the branch cut report. The
+# Platform's reusable workflow, called through the site branch's thin caller,
+# which runs it at the pin. Releasing the version is "Release a Docs bundle",
+# run by hand on that branch.
+name: Docs branch cut
+on:
+  create:
+permissions:
+  contents: read
+jobs:
+  branch-cut:
+    if: github.ref_type == 'branch' && (startsWith(github.ref_name, 'release/') || contains(github.ref_name, '/release/'))
+    permissions:
+      contents: read
+    uses: wso2/docs-platform/.github/workflows/branch-cut.yml@site
+    with:
+      branch: ${{ github.ref_name }}
+    secrets:
+      DOCS_PLATFORM_APP_KEY: ${{ secrets.DOCS_PLATFORM_APP_KEY }}
+      DOCS_PLATFORM_READ_TOKEN: ${{ secrets.DOCS_PLATFORM_READ_TOKEN }}

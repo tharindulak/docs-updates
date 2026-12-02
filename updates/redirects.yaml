@@ -1,0 +1,72 @@
+# Page moves (from → to, both page paths) and legacy URL maps.
+# Written by wso2-docs migrate; edit it as you like once the migration is done.
+moves: []
+legacy:
+  - from: https://updates.docs.wso2.com/en/latest/
+    to: ''
+  - from: https://updates.docs.wso2.com/en/latest/page-not-found/
+    to: ''
+  - from: https://updates.docs.wso2.com/en/latest/updates/advance-continuous-update/
+    to: guides/updates/how-to-update/continuous-update/advance-continuous-update
+  - from: https://updates.docs.wso2.com/en/latest/updates/authentication/
+    to: guides/updates/get-started/authentication
+  - from: https://updates.docs.wso2.com/en/latest/updates/best-practices/
+    to: guides/updates/best-practices
+  - from: https://updates.docs.wso2.com/en/latest/updates/binaries/
+    to: guides/updates/binaries
+  - from: https://updates.docs.wso2.com/en/latest/updates/changelog/
+    to: guides/updates/how-to-update/changelog
+  - from: https://updates.docs.wso2.com/en/latest/updates/choreo-labs-registry-cli-access/
+    to: guides/updates/registry/registry-user-guide/choreo-labs-registry-cli-access
+  - from: https://updates.docs.wso2.com/en/latest/updates/choreo-labs-registry-faq/
+    to: guides/updates/registry/registry-user-guide/choreo-labs-registry-faq
+  - from: https://updates.docs.wso2.com/en/latest/updates/choreo-labs-registry-image-retention-policy/
+    to: guides/updates/registry/registry-user-guide/choreo-labs-registry-image-retention-policy
+  - from: https://updates.docs.wso2.com/en/latest/updates/choreo-labs-registry-web-portal/
+    to: guides/updates/registry/registry-user-guide/choreo-labs-registry-web-portal
+  - from: https://updates.docs.wso2.com/en/latest/updates/continuous-update/
+    to: guides/updates/how-to-update/continuous-update
+  - from: https://updates.docs.wso2.com/en/latest/updates/customer-guide-harbor-registry/
+    to: guides/updates/registry/registry-user-guide/customer-guide-harbor-registry
+  - from: https://updates.docs.wso2.com/en/latest/updates/customized-dockerfile/
+    to: guides/updates/how-to-update/using-docker-images/customized-dockerfile
+  - from: https://updates.docs.wso2.com/en/latest/updates/faq/
+    to: guides/updates/faq
+  - from: https://updates.docs.wso2.com/en/latest/updates/hotfixes/
+    to: guides/updates/hotfixes
+  - from: https://updates.docs.wso2.com/en/latest/updates/how-to-use-docker-images-to-receive-updates/
+    to: guides/updates/how-to-update/using-docker-images/how-to-use-docker-images-to-receive-updates
+  - from: https://updates.docs.wso2.com/en/latest/updates/new-user/
+    to: guides/updates/get-started/new-user
+  - from: https://updates.docs.wso2.com/en/latest/updates/overview/
+    to: guides/updates/get-started/overview
+  - from: https://updates.docs.wso2.com/en/latest/updates/reference/
+    to: guides/updates/reference
+  - from: https://updates.docs.wso2.com/en/latest/updates/registry-image-verification/
+    to: guides/updates/registry/registry-image-verification
+  - from: https://updates.docs.wso2.com/en/latest/updates/registry-token-management-admin/
+    to: guides/updates/registry/registry-token-management/registry-token-management-admin
+  - from: https://updates.docs.wso2.com/en/latest/updates/registry-token-management-customer/
+    to: guides/updates/registry/registry-token-management/registry-token-management-customer
+  - from: https://updates.docs.wso2.com/en/latest/updates/registry-token-management/
+    to: guides/updates/registry/registry-token-management
+  - from: https://updates.docs.wso2.com/en/latest/updates/resolve-conflicts/
+    to: guides/updates/how-to-update/resolve-conflicts
+  - from: https://updates.docs.wso2.com/en/latest/updates/set-up-update-tool/
+    to: guides/updates/get-started/set-up-update-tool
+  - from: https://updates.docs.wso2.com/en/latest/updates/troubleshoot/
+    to: guides/updates/troubleshoot
+  - from: https://updates.docs.wso2.com/en/latest/updates/understanding-tokens/
+    to: guides/updates/registry/registry-token-management/understanding-tokens
+  - from: https://updates.docs.wso2.com/en/latest/updates/update-commands/
+    to: guides/updates/how-to-update/update-commands
+  - from: https://updates.docs.wso2.com/en/latest/updates/update-tool-setup-usage-guide/
+    to: guides/updates/update-tool-setup-usage-guide
+  - from: https://updates.docs.wso2.com/en/latest/updates/update-tool/
+    to: guides/updates/how-to-update/update-tool
+  - from: https://updates.docs.wso2.com/en/latest/updates/updates-portal/
+    to: guides/updates/updates-portal
+  - from: https://updates.docs.wso2.com/en/latest/updates/using-choreo-labs-docker-images/
+    to: guides/updates/how-to-update/using-docker-images/using-choreo-labs-docker-images
+  - from: https://updates.docs.wso2.com/en/latest/updates/whats-new/
+    to: guides/updates/get-started/whats-new
