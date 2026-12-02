@@ -23,7 +23,7 @@ on:
 permissions:
   contents: read
 env:
-  PLATFORM_REPO: ${{ vars.DOCS_PLATFORM_REPO || 'wso2/docs-platform' }}
+  PLATFORM_REPO: ${{ vars.DOCS_PLATFORM_REPO || 'tharindulak/choreolabs-docs' }}
   PUBLISHED: ${{ vars.DOCS_PUBLISHED_MANIFEST || 'https://choreolabs.com/documentation/manifest.json' }}
 jobs:
   checks:
@@ -104,13 +104,3 @@ jobs:
           node platform/bin/wso2-release.mjs compose --pr --published "$PUBLISHED" --repo-dir content --site site \
             --base-ref "origin/$BASE_REF" --annotate content/ --report compose-report.json
 
-  # The "Check my changes" review as PR comments. Never blocks, skips bot PRs;
-  # OFF until cutover. The Platform's reusable workflow, called through the
-  # site branch's thin caller, which runs it at the pin.
-  review:
-    if: vars.DOCS_AI_REVIEW_ENABLED == 'true' && github.event.pull_request.user.type != 'Bot'
-    permissions:
-      contents: read
-      pull-requests: write
-    uses: wso2/docs-platform/.github/workflows/pr-review.yml@site
-    secrets: inherit

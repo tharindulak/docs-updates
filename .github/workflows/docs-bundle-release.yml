@@ -52,7 +52,7 @@ on:
 permissions:
   contents: write
 env:
-  PLATFORM_REPO: ${{ vars.DOCS_PLATFORM_REPO || 'wso2/docs-platform' }}
+  PLATFORM_REPO: ${{ vars.DOCS_PLATFORM_REPO || 'tharindulak/choreolabs-docs' }}
 jobs:
   plan:
     runs-on: ubuntu-latest
