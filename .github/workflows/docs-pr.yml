@@ -1,0 +1,106 @@
+# Docs pull request checks: copied from the Platform's templates/content-repo/
+# (spec/releases-and-deployments.md, Content repo workflows). Path-filtered:
+# each Doc space the PR changes (on a <doc space>/release/<version> branch,
+# that Doc space, and the PR fails if it changes any other directory) gets
+# `wso2-docs check` with its preview build; a PR to main also gets the
+# compose check: the repo's Doc space manifests composed with production's
+# published manifest.json and the site branch's navigation, each error shown
+# on its file with its owners. "docs / checks" sums them up; branch
+# protection requires it. Everything runs at the Platform version the site
+# branch pins. PR previews are not published (a later effort): writers use
+# the local preview. The AI review is off until cutover
+# (vars.DOCS_AI_REVIEW_ENABLED). A repo whose branches are behind a
+# repo-level branch prefix (branchPrefix in the site's contentRepos, such as
+# docs-v2/) is read behind it: <prefix>main is its main line.
+#
+# Needs the WSO2 Docs Release App (DOCS_RELEASE_APP_ID, DOCS_RELEASE_APP_KEY)
+# to read the site branch and the Platform; no write access is used.
+name: Docs checks
+on:
+  pull_request:
+    # GitHub's * matches no /: */main and */*/release/** are a branch-prefixed repo's.
+    branches: [main, '*/main', 'release/**', '*/release/**', '*/*/release/**']
+permissions:
+  contents: read
+env:
+  PLATFORM_REPO: ${{ vars.DOCS_PLATFORM_REPO || 'tharindulak/choreolabs-docs' }}
+  PUBLISHED: ${{ vars.DOCS_PUBLISHED_MANIFEST || 'https://choreolabs.com/documentation/manifest.json' }}
+jobs:
+  checks:
+    name: docs / checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: content
+          fetch-depth: 0
+          persist-credentials: false
+      - id: platform
+        name: Name the Platform repo for the App token
+        run: |
+          echo "owner=${PLATFORM_REPO%%/*}" >> "$GITHUB_OUTPUT"
+          echo "name=${PLATFORM_REPO#*/}" >> "$GITHUB_OUTPUT"
+      - id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.DOCS_RELEASE_APP_ID }}
+          private-key: ${{ secrets.DOCS_RELEASE_APP_KEY }}
+          owner: ${{ steps.platform.outputs.owner }}
+          repositories: ${{ steps.platform.outputs.name }}
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PLATFORM_REPO }}
+          ref: site
+          token: ${{ steps.app.outputs.token }}
+          path: site
+          sparse-checkout: |
+            navigation
+            chrome
+            platform.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: pin
+        name: The pinned Platform ref
+        env:
+          OVERRIDE: ${{ vars.DOCS_PLATFORM_REF }}
+        run: |
+          ref="$OVERRIDE"
+          [ -n "$ref" ] || ref="v$(jq -r .version site/platform.json)"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PLATFORM_REPO }}
+          ref: ${{ steps.pin.outputs.ref }}
+          token: ${{ steps.app.outputs.token }}
+          path: platform
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: platform
+      - id: plan
+        name: Work out the Doc spaces this pull request touches
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node platform/bin/wso2-docs.mjs spaces content --branch "$BASE_REF" --base "origin/$BASE_REF" --site site --github-output "$GITHUB_OUTPUT"
+      - name: Check each Doc space (with its preview build)
+        env:
+          SPACES: ${{ steps.plan.outputs.spaces }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          for row in $(jq -c '.[]' <<<"$SPACES"); do
+            dir=$(jq -r .dir <<<"$row"); edition=$(jq -r .edition <<<"$row")
+            node platform/bin/wso2-docs.mjs check "content/$dir" --edition "$edition" --base "origin/$BASE_REF" \
+              --published "$PUBLISHED" --site site --annotate "content/$dir/" || status=1
+          done
+          exit $status
+      - name: Compose this pull request's Doc space manifests with the published manifest
+        if: steps.plan.outputs.main == 'true'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          node platform/bin/wso2-release.mjs compose --pr --published "$PUBLISHED" --repo-dir content --site site \
+            --base-ref "origin/$BASE_REF" --annotate content/ --report compose-report.json
+
