@@ -76,11 +76,9 @@ issues:
 # end-of-life notice. To hold an Edition on one Docs release, use the
 # Platform repo's site branch: live/<doc space>.yaml.
 editions:
-  # Updates 2.0, as production serves it (/updates/2.0.0/, /updates/latest/).
-  # It builds from the main line, docs-v2/main: a push doesn't release it,
-  # "Release a Docs bundle" with branch docs-v2/main does.
+  # Updates 2.0 (/updates/2.0.0/, /updates/latest/), from its release branch
+  # docs-v2/release/2.0.0: "Release a Docs bundle" with that branch releases it.
   - id: 2.0.0
-    branch: main
 
 # Versions still on their old site: listed under "Older versions (old site)".
 # legacyVersions:
