@@ -79,6 +79,7 @@ editions:
   # Each version builds from its release branch, docs-v2/release/<version>:
   # "Release a Docs bundle" with that branch releases it. The first one is
   # also /updates/latest/.
+  - id: 2.0.2
   - id: 2.0.1
   - id: 2.0.0
 
