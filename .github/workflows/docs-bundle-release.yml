@@ -118,8 +118,9 @@ jobs:
       # DOCS_RELEASE_APP_KEY) is installed on the Platform fork only; its token
       # lasts an hour and reaches only that repo. It checks out the fork's Site
       # branch, which the release composes into in place of the published
-      # manifest (choreolabs.com answers GitHub's runners 403), and starts the
-      # dev site build.
+      # manifest (choreolabs.com answers GitHub's runners 403). A release
+      # starts no site build: the dev site is built by hand in the Site repo
+      # fork (tharindulak/docs-site, decision 29).
       - name: A token for the Platform fork
         id: app
         if: vars.DOCS_RELEASE_APP_ID != ''
@@ -150,15 +151,3 @@ jobs:
           wso2-docs release-bundle content "${compose[@]}" --branch "$BRANCH" --doc-space "$DOC_SPACE" --edition "$EDITION" \
             --out dist --github-output "$GITHUB_OUTPUT" > release.json
           echo "Released $(jq -r .tag release.json) ($(jq -r .docSpace release.json) $(jq -r .edition release.json))" >> "$GITHUB_STEP_SUMMARY"
-      # Test setup: a release updates only the dev site (dev-site.yml on the
-      # Platform fork's Site branch, built and served on the dev VM's runner).
-      # Stage and production are built and promoted by hand there.
-      - name: Start the dev site build
-        if: ${{ !cancelled() && steps.release.outcome == 'success' && steps.app.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          PLATFORM_REPO: ${{ github.repository_owner }}/choreolabs-docs
-          TAG: ${{ steps.release.outputs.tag }}
-        run: |
-          gh workflow run dev-site.yml --repo "$PLATFORM_REPO" --ref site -f "repo=$GITHUB_REPOSITORY" -f "tag=$TAG"
-          echo "Started the dev site build on $PLATFORM_REPO for $TAG" >> "$GITHUB_STEP_SUMMARY"
