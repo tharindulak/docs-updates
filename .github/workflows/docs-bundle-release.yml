@@ -114,29 +114,19 @@ jobs:
           VERSION: ${{ vars.DOCS_PLATFORM_VERSION || 'latest' }}
         run: npm install --global --ignore-scripts "@choreolabs/docs@$VERSION"
       # Test setup on the tharindulak forks only, not in the Platform's
-      # template. The GitHub App (variable DOCS_RELEASE_APP_ID, secret
-      # DOCS_RELEASE_APP_KEY) is installed on the Platform fork only; its token
-      # lasts an hour and reaches only that repo. It checks out the fork's Site
+      # template. A read-only deploy key on the Platform fork (secret
+      # PLATFORM_DEPLOY_KEY, its private half) checks out the fork's Site
       # branch, which the release composes into in place of the published
-      # manifest (choreolabs.com answers GitHub's runners 403), and starts the
-      # release pipeline (staging) and the dev site build.
-      - name: A token for the Platform fork
-        id: app
-        if: vars.DOCS_RELEASE_APP_ID != ''
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ vars.DOCS_RELEASE_APP_ID }}
-          private-key: ${{ secrets.DOCS_RELEASE_APP_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: choreolabs-docs
+      # manifest (choreolabs.com answers GitHub's runners 403). A release
+      # starts no site build: the dev site is built by hand in the Site repo
+      # fork (tharindulak/docs-site, decision 29).
       - name: Check out the Platform fork's Site branch
-        if: steps.app.outcome == 'success'
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/choreolabs-docs
           ref: site
           path: site
-          token: ${{ steps.app.outputs.token }}
+          ssh-key: ${{ secrets.PLATFORM_DEPLOY_KEY }}
           persist-credentials: false
       - id: release
         name: Release the Docs bundle
@@ -150,23 +140,3 @@ jobs:
           wso2-docs release-bundle content "${compose[@]}" --branch "$BRANCH" --doc-space "$DOC_SPACE" --edition "$EDITION" \
             --out dist --github-output "$GITHUB_OUTPUT" > release.json
           echo "Released $(jq -r .tag release.json) ($(jq -r .docSpace release.json) $(jq -r .edition release.json))" >> "$GITHUB_STEP_SUMMARY"
-      - name: Start the release pipeline
-        if: steps.app.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          PLATFORM_REPO: ${{ github.repository_owner }}/choreolabs-docs
-          TAG: ${{ steps.release.outputs.tag }}
-        run: |
-          gh workflow run release-pipeline.yml --repo "$PLATFORM_REPO" --ref site -f "repo=$GITHUB_REPOSITORY" -f "tag=$TAG"
-          echo "Started the release pipeline on $PLATFORM_REPO for $TAG" >> "$GITHUB_STEP_SUMMARY"
-      # Test setup too: the dev site (dev-site.yml on the Platform fork's Site
-      # branch), which the office dev VM pulls; no object store.
-      - name: Start the dev site build
-        if: ${{ !cancelled() && steps.release.outcome == 'success' && steps.app.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          PLATFORM_REPO: ${{ github.repository_owner }}/choreolabs-docs
-          TAG: ${{ steps.release.outputs.tag }}
-        run: |
-          gh workflow run dev-site.yml --repo "$PLATFORM_REPO" --ref site -f "repo=$GITHUB_REPOSITORY" -f "tag=$TAG"
-          echo "Started the dev site build on $PLATFORM_REPO for $TAG" >> "$GITHUB_STEP_SUMMARY"
