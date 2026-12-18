@@ -126,7 +126,8 @@ jobs:
           echo "Released $(jq -r .tag release.json) ($(jq -r .docSpace release.json) $(jq -r .edition release.json))" >> "$GITHUB_STEP_SUMMARY"
       # Test setup on the tharindulak forks only, not in the Platform's
       # template: start the release pipeline on the Platform fork's Site
-      # branch, which builds the whole site and pushes it to staging. The
+      # branch, which builds the whole site and pushes it to staging, and the
+      # dev site build. The
       # GitHub App (variable DOCS_RELEASE_APP_ID, secret DOCS_RELEASE_APP_KEY)
       # is installed on both forks; its token lasts an hour and reaches only
       # the Platform fork. Without the App the release still stands, and the
@@ -149,3 +150,14 @@ jobs:
         run: |
           gh workflow run release-pipeline.yml --repo "$PLATFORM_REPO" --ref site -f "repo=$GITHUB_REPOSITORY" -f "tag=$TAG"
           echo "Started the release pipeline on $PLATFORM_REPO for $TAG" >> "$GITHUB_STEP_SUMMARY"
+      # Test setup too: the dev site (dev-site.yml on the Platform fork's Site
+      # branch), which the office dev VM pulls; no object store.
+      - name: Start the dev site build
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PLATFORM_REPO: ${{ github.repository_owner }}/choreolabs-docs
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh workflow run dev-site.yml --repo "$PLATFORM_REPO" --ref site -f "repo=$GITHUB_REPOSITORY" -f "tag=$TAG"
+          echo "Started the dev site build on $PLATFORM_REPO for $TAG" >> "$GITHUB_STEP_SUMMARY"
